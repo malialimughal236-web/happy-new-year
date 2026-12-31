@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise For You ❤️</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        :root{
+            --red:#ff315e;
+            --pink:#ff8aa6;
+            --gold:#e9c77b;
+            --white:#fff5f7;
+            --bg:#080509;
+        }
+
+        body{
+            background:var(--bg);
+            color:white;
+            font-family:'Poppins',sans-serif;
+            overflow-x:hidden;
+        }
+
+        button{
+            font-family:inherit;
+        }
+
+        #background{
+            position:fixed;
+            inset:0;
+            z-index:-2;
+            background:
+                    radial-gradient(ellipse at 50% 40%,#46101f 0%,transparent 50%),
+                    radial-gradient(ellipse at 10% 90%,#210c20,transparent 50%),
+                    linear-gradient(135deg,#080509,#140711,#080509);
+        }
+
+        #particles{
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            overflow:hidden;
+            z-index:0;
+        }
+
+        .particle{
+            position:absolute;
+            width:3px;
+            height:3px;
+            background:#ffd8a1;
+            border-radius:50%;
+            box-shadow:0 0 10px #ffb5c4;
+            animation:floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle{
+            0%{
+                transform:translateY(110vh) scale(.3);
+                opacity:0;
+            }
+            20%{opacity:1;}
+            100%{
+                transform:translateY(-10vh) scale(1.5);
+                opacity:0;
+            }
+        }
+
+        .screen{
+            display:none;
+            min-height:100svh;
+            width:100%;
+            padding:35px 20px;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+            position:relative;
+            z-index:1;
+            text-align:center;
+        }
+
+        .screen.active{
+            display:flex;
+            animation:screenEnter 1s ease;
+        }
+
+        @keyframes screenEnter{
+            from{
+                opacity:0;
+                transform:translateY(25px) scale(.98);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0) scale(1);
+            }
+        }
+
+        .top-label{
+            color:var(--gold);
+            font-size:10px;
+            letter-spacing:5px;
+            text-transform:uppercase;
+            margin-bottom:25px;
+        }
+
+        .heading{
+            font-family:'Playfair Display',serif;
+            font-size:clamp(38px,8vw,75px);
+            line-height:1.2;
+            background:linear-gradient(110deg,#fff0d1,#ff7b9d,#fff0d1);
+            background-size:200%;
+            -webkit-background-clip:text;
+            background-clip:text;
+            color:transparent;
+            animation:goldShine 5s linear infinite;
+        }
+
+        @keyframes goldShine{
+            to{background-position:200%;}
+        }
+
+        .description{
+            color:#d6c3cf;
+            max-width:570px;
+            font-size:14px;
+            line-height:2.1;
+            font-weight:300;
+            margin:18px auto;
+        }
+
+        .line{
+            width:100px;
+            height:1px;
+            background:linear-gradient(90deg,transparent,var(--gold),transparent);
+            margin:25px auto;
+        }
+
+        .main-heart{
+            width:230px;
+            height:230px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            position:relative;
+            margin:35px 0;
+            background:radial-gradient(circle,#521427,#200a17 65%,#100812);
+            border:1px solid #a7385c66;
+            box-shadow:
+                    0 0 30px #ff315e22,
+                    0 0 80px #ff315e15,
+                    inset 0 0 35px #ff315e25;
+            cursor:pointer;
+            animation:circleGlow 3s infinite alternate;
+        }
+
+        @keyframes circleGlow{
+            to{
+                box-shadow:
+                        0 0 50px #ff315e55,
+                        0 0 110px #ff315e25,
+                        inset 0 0 50px #ff315e55;
+            }
+        }
+
+        .main-heart::before,
+        .main-heart::after{
+            content:"";
+            position:absolute;
+            inset:-12px;
+            border:1px solid #ff719044;
+            border-radius:50%;
+            animation:ring 3s infinite;
+        }
+
+        .main-heart::after{
+            inset:-25px;
+            animation-delay:1.5s;
+        }
+
+        @keyframes ring{
+            0%{transform:scale(.9);opacity:0;}
+            50%{opacity:.8;}
+            100%{transform:scale(1.15);opacity:0;}
+        }
+
+        .heart-icon{
+            font-size:105px;
+            filter:drop-shadow(0 0 20px #ff315e);
+            animation:heartbeat 1.3s infinite;
+        }
+
+        @keyframes heartbeat{
+            0%,100%{transform:scale(1);}
+            50%{transform:scale(1.15);}
+        }
+
+        .tap-text{
+            font-size:11px;
+            letter-spacing:4px;
+            color:#e9c77b;
+            animation:blink 2s infinite;
+        }
+
+        @keyframes blink{
+            50%{opacity:.4;}
+        }
+
+        .primary-btn{
+            padding:15px 34px;
+            border-radius:50px;
+            border:1px solid #ff7895;
+            background:linear-gradient(120deg,#d91f4c,#8b1438);
+            color:white;
+            font-weight:600;
+            letter-spacing:1px;
+            cursor:pointer;
+            margin:15px 5px;
+            box-shadow:0 0 30px #ff315e25;
+            transition:.3s;
+        }
+
+        .primary-btn:hover{
+            transform:translateY(-4px);
+            box-shadow:0 0 35px #ff315e77;
+        }
+
+        .secondary-btn{
+            padding:13px 27px;
+            border-radius:50px;
+            border:1px solid #caa96a;
+            color:#f2d79e;
+            background:#ffffff08;
+            cursor:pointer;
+            margin:10px;
+        }
+
+        .glass-card{
+            width:min(100%,650px);
+            padding:35px 27px;
+            margin:20px auto;
+            border:1px solid #ffffff19;
+            border-radius:25px;
+            background:linear-gradient(140deg,#ffffff12,#ffffff04);
+            backdrop-filter:blur(15px);
+            box-shadow:0 20px 70px #00000040;
+        }
+
+        .card-icon{
+            font-size:43px;
+            margin-bottom:18px;
+        }
+
+        .card-title{
+            font-family:'Playfair Display',serif;
+            color:var(--gold);
+            font-size:26px;
+            margin-bottom:17px;
+        }
+
+        .card-text{
+            font-size:14px;
+            line-height:2.1;
+            color:#e4d5de;
+        }
+
+        .year{
+            font-size:clamp(90px,22vw,170px);
+            font-weight:800;
+            font-family:'Playfair Display',serif;
+            color:#f4d28d;
+            text-shadow:0 0 30px #e9a64c88,0 0 80px #ff315e55;
+            margin:10px;
+        }
+
+        .wish-card{
+            width:min(100%,550px);
+            padding:22px;
+            margin:10px auto;
+            text-align:left;
+            border:1px solid #ffffff16;
+            border-radius:17px;
+            background:#ffffff09;
+            display:flex;
+            align-items:flex-start;
+            gap:15px;
+            transition:.3s;
+        }
+
+        .wish-card:hover{
+            background:#ff315e16;
+            transform:translateX(5px);
+            border-color:#ff718b77;
+        }
+
+        .wish-icon{
+            font-size:24px;
+        }
+
+        .wish-card p{
+            color:#e8d9e2;
+            font-size:13px;
+            line-height:1.9;
+        }
+
+        .wish-card strong{
+            display:block;
+            color:#f3d18b;
+            margin-bottom:5px;
+        }
+
+        .reveal{
+            display:none;
+            padding:25px;
+            border:1px solid #d9b66e;
+            border-radius:20px;
+            background:linear-gradient(145deg,#421323,#1a0a17);
+            margin-top:20px;
+            animation:screenEnter .8s ease;
+        }
+
+        .reveal.show{
+            display:block;
+        }
+
+        .reveal h2{
+            color:#f4d28d;
+            font-family:'Playfair Display',serif;
+            margin-bottom:15px;
+        }
+
+        .reveal p{
+            color:#f0dfe7;
+            line-height:2;
+            font-size:14px;
+        }
+
+        .final-heart{
+            font-size:65px;
+            filter:drop-shadow(0 0 20px #ff315e);
+            margin:20px;
+            animation:heartbeat 1.4s infinite;
+        }
+
+        .progress{
+            position:fixed;
+            top:0;
+            left:0;
+            height:3px;
+            width:0%;
+            z-index:20;
+            background:linear-gradient(90deg,#ff315e,#f3d18b);
+            transition:.5s;
+        }
+
+        .page-number{
+            position:absolute;
+            bottom:20px;
+            color:#8f7787;
+            font-size:10px;
+            letter-spacing:3px;
+        }
+
+        footer{
+            margin-top:35px;
+            color:#907b8b;
+            font-size:10px;
+            letter-spacing:2px;
+        }
+
+        #toast{
+            position:fixed;
+            bottom:25px;
+            left:50%;
+            transform:translateX(-50%) translateY(100px);
+            background:#321321;
+            border:1px solid #bd5475;
+            color:white;
+            padding:13px 22px;
+            border-radius:30px;
+            z-index:100;
+            transition:.4s;
+            font-size:12px;
+        }
+
+        #toast.show{
+            transform:translateX(-50%) translateY(0);
+        }
+
+        @media(max-width:500px){
+            .main-heart{
+                width:190px;
+                height:190px;
+            }
+            .heart-icon{font-size:85px;}
+            .glass-card{padding:25px 18px;}
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="background"></div>
+<div id="particles"></div>
+<div class="progress" id="progress"></div>
+<div id="toast"></div>
+
+
+<!-- PAGE 1: SPECIAL ENTRY -->
+
+<section class="screen active" id="page1">
+
+    <div class="top-label">✦ A SPECIAL MOMENT ✦</div>
+
+    <h1 class="heading">A Little Surprise</h1>
+
+    <p class="description">
+        Not an ordinary message.<br>
+        Not an ordinary greeting.<br>
+        Just a little something made to bring
+        a beautiful smile to your face.
+    </p>
+
+    <div class="main-heart" onclick="go(2)">
+        <div class="heart-icon">❤️</div>
+    </div>
+
+    <div class="tap-text">TAP THE HEART TO OPEN</div>
+
+    <div class="line"></div>
+
+    <p style="color:#bca1b0;font-size:11px;letter-spacing:2px;">
+        SOMETHING BEAUTIFUL IS WAITING...
+    </p>
+
+    <footer>✧ MADE WITH LOVE & GOOD WISHES ✧</footer>
+
+    <div class="page-number">01 / 08</div>
+
+</section>
+
+
+<!-- PAGE 2: OPENING -->
+
+<section class="screen" id="page2">
+
+    <div class="top-label">✦ THE MAGIC BEGINS ✦</div>
+
+    <div class="final-heart">💗</div>
+
+    <h1 class="heading">Well, Hello!</h1>
+
+    <div class="line"></div>
+
+    <div class="glass-card">
+        <div class="card-title">A moment just for you</div>
+
+        <p class="card-text">
+            First of all, take a deep breath
+            and leave everything else behind
+            for a little while.
+
+            <br><br>
+
+            This little corner of the internet
+            has one purpose: to remind you that
+            beautiful moments can begin with
+            the smallest surprises.
+        </p>
+    </div>
+
+    <button class="primary-btn" onclick="go(3)">
+        CONTINUE THE MAGIC ✨
+    </button>
+
+    <div class="page-number">02 / 08</div>
+
+</section>
+
+
+<!-- PAGE 3: A NEW CHAPTER -->
+
+<section class="screen" id="page3">
+
+    <div class="top-label">✦ TURNING THE PAGE ✦</div>
+
+    <h1 class="heading">A New Chapter</h1>
+
+    <div class="year" style="font-size:95px;">2027</div>
+
+    <div class="glass-card">
+
+        <h2 class="card-title">A fresh beginning...</h2>
+
+        <p class="card-text">
+            Every year gives us a new story.
+
+            Some chapters are full of laughter.
+            Some teach us patience.
+            Some bring unexpected people
+            and unforgettable memories.
+
+            <br><br>
+
+            Whatever the past looked like,
+            this is another opportunity
+            to write something beautiful.
+        </p>
+
+    </div>
+
+    <button class="primary-btn" onclick="go(4)">
+        WHAT'S NEXT? →
+    </button>
+
+    <div class="page-number">03 / 08</div>
+
+</section>
+
+
+<!-- PAGE 4: NEW YEAR -->
+
+<section class="screen" id="page4">
+
+    <div class="top-label">✦ THE BIG CELEBRATION ✦</div>
+
+    <h1 class="heading">HAPPY NEW YEAR</h1>
+
+    <div class="year">2027</div>
+
+    <div style="font-size:30px;margin:10px;">
+        ✨ 🎆 ✨
+    </div>
+
+    <p class="description">
+        A new year. A new beginning.
+        A brand-new collection of possibilities.
+    </p>
+
+    <div class="glass-card">
+
+        <h2 class="card-title">May 2027 Be Beautiful!</h2>
+
+        <p class="card-text">
+            May happiness find its way to you.
+            May peace stay in your heart.
+            May success follow your efforts.
+            May your dreams slowly become reality.
+
+            <br><br>
+
+            And most importantly,
+            may you always have reasons to smile.
+        </p>
+
+    </div>
+
+    <button class="primary-btn" onclick="burst();go(5)">
+        MORE BEAUTIFUL WISHES 💌
+    </button>
+
+    <div class="page-number">04 / 08</div>
+
+</section>
+
+
+<!-- PAGE 5: WISHES -->
+
+<section class="screen" id="page5">
+
+    <div class="top-label">✦ LITTLE WISHES, BIG MEANING ✦</div>
+
+    <h1 class="heading">For Your 2027</h1>
+
+    <p class="description">
+        A few beautiful wishes for every part of your journey.
+    </p>
+
+    <div class="wish-card">
+        <span class="wish-icon">🌷</span>
+        <p>
+            <strong>Happiness</strong>
+            May your everyday life be filled with
+            little moments worth remembering.
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <span class="wish-icon">🌟</span>
+        <p>
+            <strong>Success</strong>
+            May your hard work open doors
+            to opportunities you deserve.
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <span class="wish-icon">🕊️</span>
+        <p>
+            <strong>Peace</strong>
+            May your mind stay calm
+            and your heart stay light.
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <span class="wish-icon">💫</span>
+        <p>
+            <strong>Dreams</strong>
+            May you find the courage
+            to follow every dream that matters.
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <span class="wish-icon">❤️</span>
+        <p>
+            <strong>Beautiful Memories</strong>
+            May you collect moments
+            that make you smile for years.
+        </p>
+    </div>
+
+    <button class="primary-btn" onclick="go(6)">
+        ONE SECRET MESSAGE 🎁
+    </button>
+
+    <div class="page-number">05 / 08</div>
+
+</section>
+
+
+<!-- PAGE 6: SECRET -->
+
+<section class="screen" id="page6">
+
+    <div class="top-label">✦ SOMETHING EXTRA SPECIAL ✦</div>
+
+    <h1 class="heading">A Secret Note</h1>
+
+    <div class="final-heart">💝</div>
+
+    <div class="glass-card">
+
+        <h2 class="card-title">There is one more thing...</h2>
+
+        <p class="card-text">
+            Sometimes, the most beautiful things
+            are not the biggest or most expensive.
+
+            Sometimes, a thoughtful message,
+            a kind word or a small surprise
+            can make an ordinary day memorable.
+        </p>
+
+        <button class="primary-btn" onclick="openSecret()">
+            UNLOCK YOUR MESSAGE 🔐
+        </button>
+
+        <div class="reveal" id="secret">
+
+            <h2>YOU MATTER! ❤️</h2>
+
+            <p>
+                Never forget how much potential
+                you carry within yourself.
+
+                Never stop discovering new things.
+                Never stop believing in better days.
+
+                You deserve kindness, respect,
+                happiness and beautiful opportunities.
+
+                <br><br>
+
+                Keep being the wonderful person
+                you are becoming.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button class="primary-btn" onclick="go(7)">
+        THE FINAL SURPRISE →
+    </button>
+
+    <div class="page-number">06 / 08</div>
+
+</section>
+
+
+<!-- PAGE 7: FINAL SURPRISE -->
+
+<section class="screen" id="page7">
+
+    <div class="top-label">✦ BEFORE THIS JOURNEY ENDS ✦</div>
+
+    <h1 class="heading">One Last Wish</h1>
+
+    <div class="line"></div>
+
+    <div class="glass-card">
+
+        <div class="final-heart">🌹</div>
+
+        <h2 class="card-title">Dear Special Person,</h2>
+
+        <p class="card-text">
+            I hope this little surprise made
+            your day a little brighter.
+
+            <br><br>
+
+            No matter where life takes you,
+            may you always find a reason
+            to look forward to tomorrow.
+
+            <br><br>
+
+            May your difficult days become easier,
+            your happy days become longer,
+            and your beautiful moments become endless.
+
+            <br><br>
+
+            Remember: you have a whole new year
+            waiting to be filled with possibilities.
+        </p>
+
+    </div>
+
+    <button class="primary-btn" onclick="go(8);burst()">
+        THE LAST PAGE ❤️
+    </button>
+
+    <div class="page-number">07 / 08</div>
+
+</section>
+
+
+<!-- PAGE 8: ENDING -->
+
+<section class="screen" id="page8">
+
+    <div class="top-label">✦ A BEAUTIFUL ENDING ✦</div>
+
+    <div class="final-heart">❤️</div>
+
+    <h1 class="heading">Happy New Year!</h1>
+
+    <div class="year" style="font-size:100px;">2027</div>
+
+    <div class="line"></div>
+
+    <p class="description">
+        365 new days.<br>
+        12 new months.<br>
+        Countless new possibilities.
+    </p>
+
+    <div class="glass-card">
+
+        <h2 class="card-title">Make It Unforgettable!</h2>
+
+        <p class="card-text">
+            Thank you for being part of
+            this little surprise.
+
+            <br><br>
+
+            Keep smiling.
+            Keep growing.
+            Keep shining.
+
+            <br><br>
+
+            Wishing you a year full of
+            love, peace, success and happiness.
+        </p>
+
+    </div>
+
+    <h2 style="color:#e9c77b;font-family:'Playfair Display';">
+        THE BEST IS YET TO COME ✨
+    </h2>
+
+    <button class="primary-btn" onclick="burst()">
+        🎆 CELEBRATE AGAIN
+    </button>
+
+    <button class="secondary-btn" onclick="share()">
+        ↗ SHARE THIS SURPRISE
+    </button>
+
+    <button class="secondary-btn" onclick="go(1)">
+        ↺ EXPERIENCE AGAIN
+    </button>
+
+    <footer>
+        ✧ CREATED WITH BEAUTIFUL WISHES ✧
+    </footer>
+
+    <div class="page-number">08 / 08</div>
+
+</section>
+
+
+<script>
+
+    // BACKGROUND PARTICLES
+
+    const particleArea=document.getElementById("particles");
+
+    for(let i=0;i<65;i++){
+
+        const p=document.createElement("span");
+
+        p.className="particle";
+
+        p.style.left=Math.random()*100+"%";
+        p.style.animationDuration=(8+Math.random()*15)+"s";
+        p.style.animationDelay=(-Math.random()*20)+"s";
+        p.style.opacity=Math.random();
+
+        particleArea.appendChild(p);
+
+    }
+
+
+    // SCREEN CHANGING
+
+    function go(n){
+
+        document.querySelectorAll(".screen").forEach(s=>{
+            s.classList.remove("active");
+        });
+
+        document.getElementById("page"+n).classList.add("active");
+
+        document.getElementById("progress").style.width=(n/8*100)+"%";
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+        if(n===4 || n===8){
+            burst();
+        }
+
+    }
+
+
+    // SECRET MESSAGE
+
+    function openSecret(){
+
+        document.getElementById("secret").classList.add("show");
+
+        burst();
+
+    }
+
+
+    // FIREWORKS / CONFETTI
+
+    function burst(){
+
+        const symbols=["✨","💖","⭐","🎊","🌟","❤️","🎉","✦","💫"];
+
+        for(let i=0;i<90;i++){
+
+            const el=document.createElement("span");
+
+            el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+            el.style.position="fixed";
+            el.style.left=Math.random()*100+"vw";
+            el.style.top="-30px";
+            el.style.fontSize=(13+Math.random()*20)+"px";
+            el.style.zIndex="99";
+            el.style.pointerEvents="none";
+
+            const duration=3+Math.random()*4;
+
+            el.style.animation=`fall ${duration}s linear forwards`;
+
+            document.body.appendChild(el);
+
+            setTimeout(()=>el.remove(),duration*1000);
+
+        }
+
+    }
+
+
+    // FIREWORK FALL ANIMATION
+
+    const style=document.createElement("style");
+
+    style.innerHTML=`
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(800deg);
+        opacity:0;
+    }
+}`;
+
+    document.head.appendChild(style);
+
+
+    // SHARE
+
+    async function share(){
+
+        const data={
+            title:"A Little Surprise For You ❤️",
+            text:"A special New Year surprise is waiting for you! ✨",
+            url:location.href
+        };
+
+        try{
+
+            if(navigator.share){
+
+                await navigator.share(data);
+
+            }else{
+
+                await navigator.clipboard.writeText(location.href);
+
+                showToast("Link copied! Share the surprise ❤️");
+
+            }
+
+        }catch(e){
+
+            showToast("You can copy the website link from your browser.");
+
+        }
+
+    }
+
+
+    // TOAST MESSAGE
+
+    function showToast(message){
+
+        const t=document.getElementById("toast");
+
+        t.innerText=message;
+        t.classList.add("show");
+
+        setTimeout(()=>{
+            t.classList.remove("show");
+        },3000);
+
+    }
+
+</script>
+
+</body>
+</html>
